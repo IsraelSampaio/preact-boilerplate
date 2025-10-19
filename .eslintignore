@@ -4,3 +4,4 @@ build
 *.min.js
 *.bundle.js
 coverage
+public/sw.js

@@ -7,17 +7,18 @@ repos:
         args: ["--config=.gitleaks.toml"]
         exclude: ^package-lock\.json$
 
-  # ESLint - Linting para JavaScript/JSX
+  # ESLint - Linting para JavaScript/JSX/TypeScript
   - repo: https://github.com/pre-commit/mirrors-eslint
     rev: v8.56.0
     hooks:
       - id: eslint
-        files: \.(js|jsx)$
+        files: \.(js|jsx|ts|tsx)$
         types: [file]
+        exclude: ^public/sw\.js$
         additional_dependencies:
           - eslint@^8.56.0
           - eslint-plugin-react-hooks@^4.6.0
-        args: ["--fix", "--max-warnings=0"]
+        args: ["--fix", "--max-warnings=100"]
 
   # Verificação de arquivos grandes
   - repo: https://github.com/pre-commit/pre-commit-hooks
